@@ -5,8 +5,11 @@
  The challenge consists of taking advantage of a path traversal vulnerability which results in arbitrary file read. This leads to the disclosure of application source code and credentials, unauthorized database retrieval, and account compromise.
 
 **Platform**: TryHackMe
+
 **Category**: Web
+
 **Difficulty**: Medium
+
 **Vulnerabilities**: Path Traversal / Arbitrary File Read
 
 ____
