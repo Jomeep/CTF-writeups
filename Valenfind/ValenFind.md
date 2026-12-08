@@ -123,41 +123,6 @@ sqlite>
 ![](Attachments/Pasted%20image%2020260214022842.png)
   
 
-
-____
-
-## Remediation
-
-### Path Traversal / Arbitrary File Read
-
-The `/api/fetch_layout` endpoint accepts user-controlled `layout` paramener and uses it to access files on the server. This allows an attacker to read files outside the intended template directory.
-
-**Remediation Measures:**
-* Use an allowlist of permitted templates.
-* Avoid passing user input directly to filesystem operations.
-* Canonicalize and validate file paths.
-* Restrict filesystem permissions.
-* Implement safe error handling.
-
-### Sensitive Data Exposure & Database Access
-
-The database export endpoint allowed access to a database containing user credentials when supplied with an API token.
-
-**Remediation Measures:**
-* Remove hard-coded secrets from the source code and retrieve them from a secure system.
-* Rotate the exposed API token.
-* Enforce authentication and authorization checks on administrative endpoints.
-* Disable database export functionality in production environments if it's not required.
-
-### Insecure Password Storage
-
-The database contained plaintext passwords, allowing the credentials to be used directly after the database was obtained.
-
-**Remediation measures:**
-* Replace plaintext password storage with a modern password-hashing algorhitm.
-* Require affected users to reset their passwords and invalidate existing sessions.
-* Review authentication controls and consider MFA, particularly for administrative accounts.
-
 ____
 
 ## Key Takeaways

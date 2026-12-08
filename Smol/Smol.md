@@ -1,15 +1,15 @@
-This challenge consists of taking advantage of two compromised WordPress plugins to gain arbitrary file read and RCE on the vulnerable host. With access to the vulnerable machine, the challenge becomes finding lateral movement opportunities to ultimately gain root access. 
+This challenge consists of taking advantage of two compromised WordPress plugins to gain arbitrary file read and RCE on the vulnerable host. With access to the vulnerable machine, the challenge becomes finding horizontal & vertical movement opportunities to ultimately gain root access. 
 ## Overview
 
 **Platform**: TryHackMe
 
-**Category**: Web
+**Category**: Web / Linux
 
 **Difficulty**: Medium
 
 **Vulnerabilities**: LFI / RCE 
 
-**Techniques:** Credentail reuse, lateral movement
+**Techniques:** Credential harvesting, privilege escalation
 
 ___
 
@@ -291,7 +291,7 @@ Now the user flag can be claimed from diego's home directory:
 ![](Attachments/user-flag.png)
 
 
-### Lateral Movement
+### Horizontal Movement
 
 #### Access as think
 
@@ -351,7 +351,7 @@ Browsing the old config file reveals the password for the user xavi:
 
 ![](Attachments/xavi-credentials.png)
 
-### Root Flag
+### Root Flag / Vertical Movement
 
 With the credentials discovered in the old config file, I was able to `su` to the user `xavi`
 
@@ -373,21 +373,6 @@ sudo /bin/sh
 
 ![](Attachments/root-flag.png)
 
-____
-
-## Remediation
-
-* Patch or remove the vulnerable jsmol2wp plugin.
-
-* Audit all installed plugins for unexpected or modified code - the backdoored `Hello Dolly` plugin highlights the importance of file integrity monitoring.
-
-* Enforce least privilege. For example, the web server user (`www-data`), should not be able to read other user's home directories. Additionally, while `xavi` being able to run all commands as sudo is convenient, it ultimately provided a simple escalation vector to `root`
-
-* Enforce stronger, non-personal passwords.
-
-* Do not leave old config backups (wordpress.old.zip) with live credentials sitting in a user-accessible directory. If they must exist, they should be stored off-host and encrypted. 
-
-* Rotate all exposed credentials.
 
 ___
 
@@ -395,6 +380,12 @@ ___
 
 * Automated scanners (WPScan's default enumeration) did not immediately reveal the vulnerable plugin. As the room description clearly referenced plugins (and the initial scan did not find any), I should have immediately run another scan for plugins to verify and save some time.
 
-* The exploit chain here provides an excellent example of defence-in-depth failing on multiple layers. Each individual weakness on it's own would not have such a catastrophic outcome. However, together they led to full compromise.
+* The exploit chain here provides an excellent example of defence-in-depth failing on multiple layers. Each individual weakness on its own would not have such a catastrophic outcome. However, together they led to full compromise.
 
-* Lateral movement did not require any new exploit, simply patient enumeration of files and permissions.
+* horizontal & vertical movement did not require any new exploit, simply patient enumeration of files and permissions.
+
+* Enforce least privilege. For example, the web server user (`www-data`), should not be able to read other user's home directories. Additionally, while `xavi` being able to run all commands as sudo is convenient, it ultimately provided a simple escalation vector to `root`
+
+* Do not leave old config backups (wordpress.old.zip) with live credentials sitting in a user-accessible directory. If they must exist, they should be stored off-host and encrypted. 
+
+* Audit all installed plugins for unexpected or modified code - the backdoored `Hello Dolly` plugin highlights the importance of file integrity monitoring.
